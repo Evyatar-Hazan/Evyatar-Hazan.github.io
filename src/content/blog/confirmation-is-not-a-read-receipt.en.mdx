@@ -1,0 +1,43 @@
+One recent change to my portfolio's contact form was a sentence shown after submission. Instead of stopping at “Your message is on its way,” the revised copy says email delivery was confirmed and adds that the confirmation does not mean I have read the message yet.
+
+That is a small copy change with a practical consequence. A visitor wants to know whether they can move on. I want the answer to reflect the information the form actually received.
+
+## Which event earns a success message?
+
+The existing implementation sends a request to the delivery service and waits for a response. Its success state requires both a successful HTTP response and a `success` field equal to `true`, either as a boolean or a string. A network request finishing is not enough on its own.
+
+That is the interface's decision point. It is not a view into the recipient's mailbox, and it is not a human read receipt. Even when displaying the service's delivery confirmation, the copy needs to keep that boundary visible: delivery was confirmed; reading and replying are further steps.
+
+This particular fix changed wording and its tests. It did not introduce message tracking or a new way to know when someone had read an email.
+
+## Missing confirmation needs precise wording too
+
+The same distinction matters when something goes wrong. The revised error says, “The form did not receive delivery confirmation.” It does not declare that the message definitely failed to arrive.
+
+This is especially useful for a timeout. From the browser's perspective, the wait ended before confirmation arrived. That fact alone cannot establish what happened at every stage of delivery. An error message should describe the state the interface knows rather than fill in a story about a system it cannot fully observe.
+
+A visitor does not need a lesson about the request chain. They need to know what is known and what they can do next.
+
+## Recovery starts with what the visitor already entered
+
+The error and timeout messages explain that the name, email address, and message remain available here. The visitor can review them, retry, or open an email or WhatsApp draft.
+
+“Here” matters. The fields are still available in the current interface; that is not a promise that they will survive a refresh or a closed tab. The privacy copy also makes clear that the site does not save the brief locally.
+
+The retry label became “Retry the same details.” That explains the next attempt's input. It does not promise duplicate prevention by the delivery service. That would be a separate capability needing its own implementation and evidence.
+
+Opening a draft is another intermediate step. The content is prepared in a different channel, but the visitor still needs to send it. Opening a window should not be presented as proof of delivery.
+
+## Tests should preserve the boundary of the promise
+
+Alongside the copy changes, the form tests were updated in Hebrew and English. They check that the success message distinguishes delivery from reading, and that missing-confirmation and timeout states offer recovery without displaying the follow-up intended for success.
+
+Another check verifies that success is announced through a polite `status` region without moving focus. The visitor can receive the update while keeping their place in the interface.
+
+These tests use simulated network responses. They verify the connection between a response, an interface state, and its wording. They do not establish that a real email was delivered or read, or that every visitor will understand the revised text better.
+
+## What I will carry into the next form
+
+For each status message, I want to identify the event that supports it: a draft was created, a service confirmation arrived, or a person replied. Those events mean different things and may call for different next steps.
+
+The lesson from this fix is to choose a verb I can support with evidence. When the interface is precise about what succeeded and what remains unknown, the visitor has a better basis for deciding whether to wait, check, or try again.

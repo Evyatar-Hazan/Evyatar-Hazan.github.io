@@ -134,8 +134,8 @@ describe('BlogIndex knowledge library', () => {
       'Testing',
       'Operating Systems',
       'Performance',
-      'Data',
       'Reliability',
+      'UX',
     ]);
     expect(normalizeBlogSearchText('  MIXED  טקסט  ', 'he')).toBe('mixed טקסט');
   });
@@ -145,9 +145,9 @@ describe('BlogIndex knowledge library', () => {
     const hebrewPosts = getBlogPosts('he');
 
     expect(getAvailableBlogDepths(englishPosts)).toEqual(['foundation', 'applied', 'deep-dive']);
-    expect(Object.keys(blogDepthBySlug)).toHaveLength(34);
-    expect(englishPosts).toHaveLength(34);
-    expect(hebrewPosts).toHaveLength(34);
+    expect(Object.keys(blogDepthBySlug)).toHaveLength(35);
+    expect(englishPosts).toHaveLength(35);
+    expect(hebrewPosts).toHaveLength(35);
 
     englishPosts.forEach((post) => {
       expect(post.depth).toBe(blogDepthBySlug[post.slug as keyof typeof blogDepthBySlug]);
@@ -166,7 +166,7 @@ describe('BlogIndex knowledge library', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Load more notes/ }));
     expect(resultCards()).toHaveLength(24);
     fireEvent.click(screen.getByRole('button', { name: /^Load more notes/ }));
-    expect(resultCards()).toHaveLength(33);
+    expect(resultCards()).toHaveLength(34);
     expect(screen.queryByRole('button', { name: /^Load more notes/ })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'What I learned from building a credible portfolio' })).toBeInTheDocument();
   });
@@ -307,13 +307,13 @@ describe('BlogIndex knowledge library', () => {
     fireEvent.click(reliability);
     expect(reliability).toHaveAttribute('aria-pressed', 'true');
     expect(window.location.search).toContain('topic=Reliability');
-    expect(resultCards()).toHaveLength(3);
+    expect(resultCards()).toHaveLength(4);
 
     const applied = screen.getByRole('button', { name: 'Applied' });
     fireEvent.click(applied);
     expect(applied).toHaveAttribute('aria-pressed', 'true');
     expect(window.location.search).toContain('depth=applied');
-    expect(resultCards()).toHaveLength(1);
+    expect(resultCards()).toHaveLength(2);
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search articles' }), {
       target: { value: 'timestamp' },

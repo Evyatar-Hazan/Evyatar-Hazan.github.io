@@ -194,6 +194,18 @@ export const projectCapabilityRelations = [
  */
 export const articleRelationThemes = [
   {
+    id: 'contact-confirmation-and-recovery',
+    articleIds: [
+      'confirmation-is-not-a-read-receipt',
+      'retries-should-not-duplicate-data',
+      'entry-copy-should-explain-the-next-step',
+    ],
+    reason: {
+      en: 'Continues from precise interface promises to recovery behavior and a clear next action.',
+      he: 'ממשיך מהבטחה מדויקת בממשק להתנהגות התאוששות ולפעולה הבאה.',
+    },
+  },
+  {
     id: 'content-that-remains-discoverable',
     articleIds: [
       'initial-html-should-contain-the-article',

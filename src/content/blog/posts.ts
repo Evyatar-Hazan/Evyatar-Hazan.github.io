@@ -1,3 +1,5 @@
+import ConfirmationIsNotAReadReceiptEn from './confirmation-is-not-a-read-receipt.en.mdx';
+import ConfirmationIsNotAReadReceiptHe from './confirmation-is-not-a-read-receipt.he.mdx';
 import EntryCopyShouldExplainTheNextStepEn from './entry-copy-should-explain-the-next-step.en.mdx';
 import EntryCopyShouldExplainTheNextStepHe from './entry-copy-should-explain-the-next-step.he.mdx';
 import FocusTestsNeedAnUnfocusedBaselineEn from './focus-tests-need-an-unfocused-baseline.en.mdx';
@@ -70,6 +72,14 @@ import { blogPostMetadataByKey, compareBlogPostValue } from './metadata';
 import type { BlogLanguage, BlogPost } from './types';
 
 export const blogPosts: BlogPost[] = [
+  {
+    ...blogPostMetadataByKey['confirmation-is-not-a-read-receipt:he'],
+    Content: ConfirmationIsNotAReadReceiptHe,
+  },
+  {
+    ...blogPostMetadataByKey['confirmation-is-not-a-read-receipt:en'],
+    Content: ConfirmationIsNotAReadReceiptEn,
+  },
   {
     ...blogPostMetadataByKey['entry-copy-should-explain-the-next-step:he'],
     Content: EntryCopyShouldExplainTheNextStepHe,

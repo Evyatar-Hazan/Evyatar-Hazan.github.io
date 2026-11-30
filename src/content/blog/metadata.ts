@@ -6,6 +6,7 @@ import type { BlogDepth, BlogLanguage, BlogPostMeta } from './types';
  * values so a new article can be inserted without renumbering the collection.
  */
 export const editorialRankBySlug = {
+  'confirmation-is-not-a-read-receipt': 145,
   'entry-copy-should-explain-the-next-step': 135,
   'credible-portfolio': 10,
   'deployment-is-product': 20,
@@ -48,6 +49,28 @@ export const editorialRankBySlug = {
  * not pull the article bodies into their bundle.
  */
 const metadataBase = {
+  'confirmation-is-not-a-read-receipt:he': {
+    slug: 'confirmation-is-not-a-read-receipt',
+    language: 'he',
+    title: 'אישור מסירה אינו אישור קריאה',
+    excerpt: 'איך תיקון בטופס יצירת הקשר חיבר בין אישור השירות, הודעות חוסר אישור ומסלול התאוששות, בלי להבטיח שההודעה כבר נקראה.',
+    readerOutcome: 'תוכל להתאים הודעות הצלחה ושגיאה לראיה שהטופס קיבל, ולהציע צעד הבא בלי להרחיב את ההבטחה.',
+    date: '2026-11-30',
+    readTime: '4 דקות קריאה',
+    tags: ['Frontend', 'UX', 'Reliability'],
+    featured: false,
+  },
+  'confirmation-is-not-a-read-receipt:en': {
+    slug: 'confirmation-is-not-a-read-receipt',
+    language: 'en',
+    title: 'Delivery confirmation is not a read receipt',
+    excerpt: 'How a contact-form fix connected service confirmation, unconfirmed outcomes, and recovery without promising that a person had read the message.',
+    readerOutcome: 'You’ll be able to match success and error messages to the evidence a form receives and offer a useful next step.',
+    date: '2026-11-30',
+    readTime: '4 min read',
+    tags: ['Frontend', 'UX', 'Reliability'],
+    featured: false,
+  },
   'entry-copy-should-explain-the-next-step:he': {
       slug: 'entry-copy-should-explain-the-next-step',
       language: 'he',
@@ -808,6 +831,7 @@ type BlogSlug = (typeof metadataBase)[keyof typeof metadataBase]['slug'];
  * depth, while both localized versions inherit the same classification.
  */
 export const blogDepthBySlug = {
+  'confirmation-is-not-a-read-receipt': 'applied',
   'entry-copy-should-explain-the-next-step': 'applied',
   'focus-tests-need-an-unfocused-baseline': 'applied',
   'shared-container-is-a-layout-contract': 'applied',

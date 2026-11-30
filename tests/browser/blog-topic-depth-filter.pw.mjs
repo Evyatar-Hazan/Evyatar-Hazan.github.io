@@ -65,9 +65,9 @@ for (const entry of cases) {
 
     await expect(page).toHaveURL(/topic=Reliability/);
     await expect(page).toHaveURL(/depth=applied/);
-    await expect(page.locator('[data-library-results] [data-blog-depth="applied"]')).toHaveCount(1);
+    await expect(page.locator('[data-library-results] [data-blog-depth="applied"]')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: entry.matchingTitle })).toBeVisible();
-    await expect(page.locator('[aria-live="polite"]')).toHaveAttribute('data-result-count', '1');
+    await expect(page.locator('[aria-live="polite"]')).toHaveAttribute('data-result-count', '2');
 
     await page.getByRole('button', { name: entry.resetLabel }).click();
     await expect(page).toHaveURL(new RegExp(`/${entry.language}/blog/\\?ref=fix-062$`));
